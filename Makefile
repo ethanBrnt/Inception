@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: eburnet <eburnet@student.42.fr>            +#+  +:+       +#+         #
+#    By: eburnet <eburnet@student.42,fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/05/23 14:43:11 by eburnet           #+#    #+#              #
-#    Updated: 2025/05/27 16:10:35 by eburnet          ###   ########.fr        #
+#    Updated: 2025/05/28 12:44:07 by eburnet          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,10 +19,10 @@ up: build
 	docker compose -f srcs/docker-compose.yml up -d
 
 down:
-	docker compose -f srcs/docker-compose.yml down
+	docker compose -f srcs/docker-compose.yml down -v
 
 clean: down
-	docker system prune -a -f --volumes
+	docker system prune -a --volumes -f
 	sudo rm /home/eburnet/data/* -Rf
 
 .PHONY: build up down clean
